@@ -254,12 +254,12 @@ Critically, it is important that this marker does not get unloaded. Thus, it sho
   
 ----
 
-Every effect takes in a `particle` argument. This argument typically takes the form of a simple particle name, like `"minecraft:flame"`.
-However, the macro itself is just the arguments for the `/particle` command internally, which means that additional
-arguments can be provided in the field in every effect (except for the moving block outline effect). For example, this can be used
+Nearly every effect takes in a `cmd` argument. This argument typically takes the form of a simple particle command, like `particle minecraft:flame`.
+However, the macro itself can be any command, which means that additional
+arguments can be provided in the field in any `cmd` argument. For example, this can be used
 to create an expanding sphere, like so: 
 
-`/execute at @s anchored eyes positioned ^ ^ ^10 run function xze:fx/sphere/spawn_with {particle:"minecraft:end_rod ~ ~ ~ ^ ^ ^100000 0.000002 0 force",radius:4}`
+`/execute anchored eyes positioned ^ ^ ^10 run function xze:fx/sphere/spawn_with {cmd:"particle minecraft:end_rod ~ ~ ~ ^ ^ ^100000 0.000002 0 force",radius:4}`
 
 <img width="400" height="225" alt="2026-10-20 21-59-28" src="https://github.com/user-attachments/assets/933ddbb9-4fb5-4f0e-8b58-8f915ae342fc" />
 
