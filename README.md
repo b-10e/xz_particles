@@ -18,14 +18,14 @@ Run `/function xze:demo/laser` or `/function xze:demo/ball` for a demo!
   
 ### Functions:
 `xze:fx/lightning/spawn_with {...}` | Spawns a lightning-shaped bolt of particles
-- `particle`: `String` | Particle the lightning is drawn with
+- `cmd`: `String` | Command the lightning is drawn with
 - Must be run **at** the starting point, and **as** the entity to move towards
   - To target a location instead, spawn a marker there and run as that
   
 ----
-  
+
 ### Examples:
-`execute positioned ~ ~1 ~ as @p run function xze:fx/lightning/spawn_with {particle:"minecraft:electric_spark"}`
+`execute positioned ~ ~1 ~ as @p run function xze:fx/lightning/spawn_with {cmd:"particle minecraft:electric_spark"}`
 - Put this in a repeating command block and see what happens
 
 <img width="400" height="225" alt="lightning" src="https://github.com/user-attachments/assets/f7aca187-e37d-4a1c-93bc-73ea452fd700" />
@@ -45,25 +45,22 @@ Run `/function xze:demo/laser` or `/function xze:demo/ball` for a demo!
 
 ### Functions:
 `xze:fx/spiral/spawn_with {...}` | Draws a columnal spiral between the origin point and target entity
-- `particle`: `String` | Particle the spiral is drawn with
+- `cmd`: `String` | Command the spiral is drawn with
 - `radius`: `Number` | Radius of the spiral, in blocks
 - `period`: `Number` | Distance required for the spiral to complete a full rotation, in blocks
-- `start_angle`: `Number` | The *starting* rotation angle of the spiral, in radians. If unsure, use 0
+- `offset`: `Number` | The *starting* rotation angle of the spiral, in radians. If unsure, use 0
+- `cw`: `Bool` | Spiral is drawn clockwise if `true`
 - Must be run **at** the origin point, and **as** the entity to move towards
   - To target a location instead, spawn a marker there and run as that
 
 ----
 
 ### Examples:
-`execute positioned ~ ~1 ~ as @p run function xze:fx/spiral/spawn_with {particle:"minecraft:electric_spark",radius:0.8,period:2,angle:0}`
+`execute positioned ~ ~1 ~ as xokz run function xze:fx/spiral/spawn_with {cmd:"particle electric_spark",radius:0.5,period:2,offset:0,cw:false}`
 - Put this in a repeating command block
 
 <img width="400" height="225" alt="2026-10-20 21-41-41" src="https://github.com/user-attachments/assets/8ed6db4d-08c8-4cd3-bbbb-ee6b18210177" />
 
-----
-
-### Notes:
-- Increase the gamerule `max_command_sequence_length` to a larger number like 1000000, otherwise the spiral may get cut off
 
 ----
 
@@ -81,13 +78,13 @@ Run `/function xze:demo/laser` or `/function xze:demo/ball` for a demo!
 
 ### Functions:
 `function xze:fx/circle/spawn_with {...}` | Draws a circle perpendicular to the context direction
-- `particle`: `String` | Particle the circle is drawn with
+- `cmd`: `String` | Command the circle is drawn with
 - `radius`: `Number` | Radius of the circle, in blocks
 
 ----
 
 ### Examples:
-`/execute anchored eyes positioned ^ ^ ^5 run function xze:fx/circle/spawn_with {particle:"minecraft:end_rod",radius:2.5}`
+`/execute anchored eyes positioned ^ ^ ^5 run function xze:fx/circle/spawn_with {cmd:"particle minecraft:end_rod",radius:2.5}`
 
 <img width="400" height="225" alt="2026-10-20 21-50-15" src="https://github.com/user-attachments/assets/acf49c2e-ec2d-4717-9987-525b50772270" />
 
@@ -106,13 +103,13 @@ Run `/function xze:demo/laser` or `/function xze:demo/ball` for a demo!
 
 ### Functions:
 `xze:fx/sphere/spawn_with {...}` | Draws a sphere 
-- `particle`: `String` | Particle the sphere is drawn with
+- `cmd`: `String` | Command the sphere is drawn with
 - `radius`: `Number` | Radius of the sphere, in blocks
 
 ----
   
 ### Examples:
-`/execute anchored eyes positioned ^ ^ ^8 run function xze:fx/sphere/spawn_with {particle:"minecraft:end_rod",radius:4}`
+`/execute anchored eyes positioned ^ ^ ^8 run function xze:fx/sphere/spawn_with {cmd:"particle minecraft:end_rod",radius:4}`
 
 <img width="400" height="225" alt="2026-10-20 21-53-06" src="https://github.com/user-attachments/assets/e1d74598-fb2a-488a-8d6c-dde5773f979f" />
 
@@ -132,14 +129,14 @@ Run `/function xze:demo/laser` or `/function xze:demo/ball` for a demo!
 
 ### Functions:
 `xze:fx/line/spawn_with {...}` | Draws a line between the context position and the context entity
-- `particle`: `String` | Particle the line is drawn with
+- `cmd`: `String` | Command the line is drawn with
 - Must be run **at** the origin point, and **as** the entity to move towards
   - To target a location instead, spawn a marker there and run as that
 
 ----
   
 ### Examples:
-`execute positioned ~ ~1 ~ as @p run function xze:fx/line/spawn_with {particle:"minecraft:electric_spark"}`
+`execute positioned ~ ~1 ~ as @p run function xze:fx/line/spawn_with {cmd:"particle minecraft:electric_spark"}`
 - Put this in a repeating command block
 
 <img width="400" height="225" alt="2026-10-20 21-54-46" src="https://github.com/user-attachments/assets/c6444361-3273-4ed6-b2f1-eebf6f9d82d5" />
@@ -188,12 +185,12 @@ Run `/function xze:demo/laser` or `/function xze:demo/ball` for a demo!
 
 ### Functions:
 `function xze:fx/block_verticies/spawn_with {...}` | Draws a particle on the 8 corners of a block
-- `particle`: `String` | Particles that are spawned
+- `cmd`: `String` | Command the effect is drawn with
 
 ----
 
 ### Examples:
-`/execute anchored eyes positioned ^ ^ ^4 run function xze:fx/block_verticies/spawn_with {particle:"minecraft:end_rod"}`
+`/execute anchored eyes positioned ^ ^ ^4 run function xze:fx/block_verticies/spawn_with {cmd:"particle minecraft:end_rod"}`
 
 <img width="400" height="225" alt="2026-10-20 21-58-07" src="https://github.com/user-attachments/assets/24d0086c-5d14-44f2-b3d8-8973bea13a23" />
 
@@ -214,6 +211,11 @@ Run `/function xze:demo/laser` or `/function xze:demo/ball` for a demo!
 
 ### The Marker
 
+</details>
+
+<details>
+<summary>The Marker</summary>
+
 Several effects use both an origin point an an entity for performance and ease of implementation.
 While this can be very convenient for drawing an effect bewteen a point and a target, it can be
 difficult when the desired destination is not an entity, or specifically not the feet of an entity.
@@ -231,10 +233,7 @@ function xze:marker/delete
 ```
 Critically, it is important that this marker does not get unloaded. Thus, it should be deleted as soon as it is no longer needed.
 
-</details>
-
-<details>
-<summary>Functions</summary>
+### Functions:
   
 `xze:marker/spawn` | Spawns the marker at the context location. If the marker is already spawned, teleports it there instead
 

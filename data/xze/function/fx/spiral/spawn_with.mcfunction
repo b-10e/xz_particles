@@ -4,11 +4,11 @@
 # radius - the radius of the spiral
 # start_angle  - the angle of the start of the spiral perpendicular to the view direction
 # clockwise - a boolean determining the direction the spiral shouls rotate. clockwise if true, counter-clockwise if false
-$data modify storage xze:temp particle set value "$(particle)"
+$data modify storage xze:temp cmd set value "$(cmd)"
 $data modify storage xze:temp period set value $(period)
 $data modify storage xze:temp radius set value $(radius)
-$data modify storage xze:temp start_angle set value $(start_angle)
-$data modify storage xze:temp clockwise set value $(clockwise)
+$data modify storage xze:temp offset set value $(offset)
+$data modify storage xze:temp cw set value $(cw)
 
 # period = floor(period * 10)
 # this is done so that the period is divisible by 1/10 for cache purposes
@@ -18,7 +18,7 @@ execute store result storage xze:temp period int 1 run scoreboard players get #x
 # load spiral lut
 function xze:internal/spiral/cache/load_lut with storage xze:temp
 $data modify storage xze:temp lut[].radius set value $(radius)
-$data modify storage xze:temp lut[].particle set value "$(particle)"
+$data modify storage xze:temp lut[].cmd set value "$(cmd)"
 data modify storage xze:temp temp_lut set from storage xze:temp lut
 
 execute positioned ^ ^ ^ facing entity @s feet run function xze:internal/spiral/loop with storage xze:temp temp_lut[-1]

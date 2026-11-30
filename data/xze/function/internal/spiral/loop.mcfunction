@@ -1,5 +1,5 @@
 # draw particle
-$execute facing $(dir) positioned ^ ^ ^$(radius) run particle $(particle)
+$execute facing $(dir) positioned ^ ^ ^$(radius) run $(cmd)
 
 # shift temp_lut
 data remove storage xze:temp temp_lut[-1]

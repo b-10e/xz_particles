@@ -1,8 +1,8 @@
-$execute positioned ^ ^ ^0.0 run particle $(particle)
-$execute positioned ^ ^ ^0.2 run particle $(particle)
-$execute positioned ^ ^ ^0.4 run particle $(particle)
-$execute positioned ^ ^ ^0.6 run particle $(particle)
-$execute positioned ^ ^ ^0.8 run particle $(particle)
+$execute positioned ^ ^ ^0.0 run $(cmd)
+$execute positioned ^ ^ ^0.2 run $(cmd)
+$execute positioned ^ ^ ^0.4 run $(cmd)
+$execute positioned ^ ^ ^0.6 run $(cmd)
+$execute positioned ^ ^ ^0.8 run $(cmd)
 
 execute positioned ^ ^ ^1 if entity @s[distance=..0.125] run return 1
 execute positioned ^ ^ ^1 if entity @s[distance=..0.25] run return run function xze:internal/line/0_125 with storage xze:temp

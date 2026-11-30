@@ -38,7 +38,7 @@
 		{
 			"type": "minecraft:storage",
 			"storage": "xze:temp",
-			"path": "start_angle"
+			"path": "offset"
 		}
 	]
 }

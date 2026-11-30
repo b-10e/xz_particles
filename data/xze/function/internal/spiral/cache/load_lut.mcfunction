@@ -1,5 +1,5 @@
 data remove storage xze:temp lut
-$data modify storage xze:temp lut set from storage xze:cache spirals[{period:$(period),start_angle:$(start_angle),clockwise:$(clockwise)}].lut
+$data modify storage xze:temp lut set from storage xze:cache spirals[{period:$(period),offset:$(offset),cw:$(cw)}].lut
 
 # load lut if cached spiral was found
 execute if data storage xze:temp lut run return 1

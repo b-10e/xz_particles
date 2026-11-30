@@ -1,6 +1,6 @@
 # store args
 $data modify storage xze:temp radius set value $(radius)
-$data modify storage xze:temp particle set value "$(particle)"
+$data modify storage xze:temp cmd set value "$(cmd)"
 
 # choose amount of particles based on the radius
 execute store result score #xze.sphere.radius xze.num run data get storage xze:temp radius 1000

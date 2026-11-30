@@ -1,5 +1,5 @@
 # store args
-$data modify storage xze:temp particle set value "$(particle)"
+$data modify storage xze:temp cmd set value "$(cmd)"
 $data modify storage xze:temp radius set value $(radius)
 
 # choose amount of particles based on the radius

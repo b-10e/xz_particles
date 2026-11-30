@@ -1,1 +1,1 @@
-$execute facing $(dir) positioned ^ ^ ^$(radius) run particle $(particle)
+$execute facing $(dir) positioned ^ ^ ^$(radius) run $(cmd)
