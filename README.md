@@ -282,6 +282,8 @@ cause the sphere to contract instead.
 Sometimes you may want to control the amount of particles used in a circle or sphere effect. For example, if you wanted to make a sphere/circle expand from a single point, you'd have to start with a radius of 0, which would result in very few particles spawning. Instead, you can manually call the internal particle functions. For example, could call the 64-particle circle command: 
 `/execute anchored eyes positioned ^ ^ ^10 run function xze:internal/circle/64 {cmd:"particle minecraft:end_rod ~ ~ ~ ^ ^ ^100000 0.000002 0 force",radius:0}`
 
+<img width="400" height="225" alt="2026-12-09 12-10-51" src="https://github.com/user-attachments/assets/5d468bed-9cf4-4a54-aeaf-520b35a50c84" />
+
 The available functions are all powers of 2.
 
 ----
