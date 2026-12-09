@@ -7,6 +7,9 @@ Run `/function xze:demo/laser` or `/function xze:demo/ball` for a demo!
 
 <img width="400" height="225" alt="2026-10-20 22-03-59" src="https://github.com/user-attachments/assets/c929ef67-b802-4b5d-9ec4-dcdf69dee7b4" />
 
+## Older Version Note:
+If using a non-current version, make sure to use the README included in the datapack instead of the one on the project page. It can be viewed in VSCode by right-clicking and selecting "Open Preview".
+
 ----
 
 ### Effect Catalog
@@ -56,7 +59,7 @@ Run `/function xze:demo/laser` or `/function xze:demo/ball` for a demo!
 ----
 
 ### Examples:
-`execute positioned ~ ~1 ~ as xokz run function xze:fx/spiral/spawn_with {cmd:"particle electric_spark",radius:0.5,period:2,offset:0,cw:false}`
+`execute positioned ~ ~1 ~ as @p run function xze:fx/spiral/spawn_with {cmd:"particle electric_spark",radius:0.5,period:2,offset:0,cw:false}`
 - Put this in a repeating command block
 
 <img width="400" height="225" alt="2026-10-20 21-41-41" src="https://github.com/user-attachments/assets/8ed6db4d-08c8-4cd3-bbbb-ee6b18210177" />
@@ -231,7 +234,7 @@ execute positioned 20 10 20 run function xze:marker/spawn
 execute positioned 0 10 0 as 91b50803-54c7-44b9-8a3d-6384cfa2939d run function xze:fx/lightning/spawn_with {particle:"minecraft:electric_spark"}
 function xze:marker/delete
 ```
-Critically, it is important that this marker does not get unloaded. Thus, it should be deleted as soon as it is no longer needed.
+### It is **critical** that this marker does not get unloaded. Thus, it should be deleted as soon as it is no longer needed.
 
 ### Functions:
   
@@ -266,6 +269,20 @@ to create an expanding sphere, like so:
 - The speed is controlled by the Speed argument, the `0.000002`. Very small changes can make big differences.
 - The direction is controlled by the last value in the Delta argument, the `^100000`. Making this value negative (`^-100000`) will
 cause the sphere to contract instead.
+
+----
+
+</details>
+
+<details>
+<summary>Particle Quantity Control</summary>
+  
+----
+
+Sometimes you may want to control the amount of particles used in a circle or sphere effect. For example, if you wanted to make a sphere/circle expand from a single point, you'd have to start with a radius of 0, which would result in very few particles spawning. Instead, you can manually call the internal particle functions. For example, could call the 256-particle circle command: 
+`/execute anchored eyes positioned ^ ^ ^10 run function xze:internal/circle/256 {cmd:"particle minecraft:end_rod ~ ~ ~ ^ ^ ^100000 0.000002 0 force",radius:0}`
+
+The available functions are all powers of 2.
 
 ----
 
