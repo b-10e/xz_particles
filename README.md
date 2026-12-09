@@ -279,8 +279,8 @@ cause the sphere to contract instead.
   
 ----
 
-Sometimes you may want to control the amount of particles used in a circle or sphere effect. For example, if you wanted to make a sphere/circle expand from a single point, you'd have to start with a radius of 0, which would result in very few particles spawning. Instead, you can manually call the internal particle functions. For example, could call the 256-particle circle command: 
-`/execute anchored eyes positioned ^ ^ ^10 run function xze:internal/circle/256 {cmd:"particle minecraft:end_rod ~ ~ ~ ^ ^ ^100000 0.000002 0 force",radius:0}`
+Sometimes you may want to control the amount of particles used in a circle or sphere effect. For example, if you wanted to make a sphere/circle expand from a single point, you'd have to start with a radius of 0, which would result in very few particles spawning. Instead, you can manually call the internal particle functions. For example, could call the 64-particle circle command: 
+`/execute anchored eyes positioned ^ ^ ^10 run function xze:internal/circle/64 {cmd:"particle minecraft:end_rod ~ ~ ~ ^ ^ ^100000 0.000002 0 force",radius:0}`
 
 The available functions are all powers of 2.
 
@@ -302,7 +302,7 @@ For example, spawning a `minecraft:flame` lightning bolt would result in the lig
 To remedy this, the Delta, Speed, and Count arguments in the `particle` field can be adjusted to make the particle disappear after a tick.
 For example:
 
-`/execute positioned ~ ~1 ~ as @p run function xze:fx/lightning/spawn_with {particle:"minecraft:flame ~ ~ ~ ^ ^ ^10000 10000 0"}`
+`/execute positioned ~ ~1 ~ as @p run function xze:fx/lightning/spawn_with {cmd:"particle minecraft:flame ~ ~ ~ ^ ^ ^10000 10000 0"}`
 - Put this in a repeating command block
 
 <img width="400" height="225" alt="2026-10-20 23-01-11" src="https://github.com/user-attachments/assets/235d4eed-0609-4462-a4d4-d22b6c402772" />
