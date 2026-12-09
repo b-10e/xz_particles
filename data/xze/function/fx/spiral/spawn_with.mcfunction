@@ -1,5 +1,5 @@
 # macro args:
-# particle - the particle
+# cmd - the particle command
 # period - the period of the spiral
 # radius - the radius of the spiral
 # start_angle  - the angle of the start of the spiral perpendicular to the view direction
